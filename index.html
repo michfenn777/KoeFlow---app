@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <title>KoeFlow (声フロー) — Spoken Japanese App</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 80px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.25rem; margin: 0; }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .jp-main { font-size: 1.35rem; font-weight: 700; margin: 6px 0; }
+    .jp-sub { color: var(--accent); font-size: 0.9rem; margin-bottom: 4px; }
+    .en-line { color: var(--muted); font-size: 0.95rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .vocab-pill {
+      display: inline-block;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin: 4px 4px 0 0;
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>KoeFlow <span style="color:var(--accent)">声フロー</span></h1>
+      <div style="font-size:0.78rem;color:var(--muted)">Spoken Japanese Fluency • Android Ready</div>
+    </div>
+    <span class="badge">PWA + Capacitor</span>
+  </header>
+
+  <div class="card">
+    <div style="font-size:0.78rem;color:var(--accent-2);font-weight:600;">SCENARIO 1 • ORDERING AT A RAMEN SHOP</div>
+    <div class="jp-main" id="jpLine">すみません、ラーメンを一つお願いします。</div>
+    <div class="jp-sub" id="romajiLine">Sumimasen, rāmen o hitotsu onegaishimasu.</div>
+    <div class="en-line" id="enLine">Excuse me, one ramen please.</div>
+    <div class="controls">
+      <button onclick="speak('すみません、ラーメンを一つお願いします。', 1.0)">▶ Listen (1.0x)</button>
+      <button class="secondary" onclick="speak('すみません、ラーメンを一つお願いします。', 0.75)">🐢 Slow (0.75x)</button>
+      <button class="secondary" onclick="nextPhrase()">Next Line →</button>
+    </div>
+    <div style="margin-top:12px;">
+      <span class="vocab-pill"><strong>すみません</strong> (sumimasen) — excuse me</span>
+      <span class="vocab-pill"><strong>一つ</strong> (hitotsu) — one (general)</span>
+      <span class="vocab-pill"><strong>お願いします</strong> (onegaishimasu) — please</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:600;margin-bottom:6px;">Install on Your Android Phone</div>
+    <div style="font-size:0.85rem;color:var(--muted);line-height:1.45;">
+      Host these files (e.g., via GitHub Pages, Netlify, or Vercel) and open the URL in <strong>Chrome on Android</strong>, then tap <strong>⋮ &gt; Install app</strong> or <strong>Add to Home screen</strong>. See <code>README-ANDROID.md</code> inside the zip to build a signed <code>.apk</code> / <code>.aab</code> with Capacitor or PWABuilder.
+    </div>
+  </div>
+
+  <script>
+    const phrases = [
+      {
+        jp: "すみません、ラーメンを一つお願いします。",
+        rm: "Sumimasen, rāmen o hitotsu onegaishimasu.",
+        en: "Excuse me, one ramen please."
+      },
+      {
+        jp: "この電車は新宿に行きますか？",
+        rm: "Kono densha wa Shinjuku ni ikimasu ka?",
+        en: "Does this train go to Shinjuku?"
+      },
+      {
+        jp: "今週末、ひま？何か食べに行かない？",
+        rm: "Konshūmatsu, hima? Nanika tabe ni ikanai?",
+        en: "Are you free this weekend? Want to go get something to eat?"
+      }
+    ];
+    let idx = 0;
+    function speak(text, rate) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+    }
+    function nextPhrase() {
+      idx = (idx + 1) % phrases.length;
+      document.getElementById('jpLine').textContent = phrases[idx].jp;
+      document.getElementById('romajiLine').textContent = phrases[idx].rm;
+      document.getElementById('enLine').textContent = phrases[idx].en;
+      speak(phrases[idx].jp, 1.0);
+    }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
