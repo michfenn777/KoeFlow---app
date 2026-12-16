@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KoeFlow Icon Generator</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; padding: 24px; text-align: center; }
+    button { display: block; width: 100%; max-width: 320px; margin: 12px auto; padding: 14px; font-size: 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; }
+  </style>
+</head>
+<body>
+  <h2>KoeFlow Icon Generator</h2>
+  <button onclick="makeIcon(192, 'icon-192.png')">Download icon-192.png</button>
+  <button onclick="makeIcon(512, 'icon-512.png')">Download icon-512.png</button>
+  <script>
+    function makeIcon(size, filename) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = `bold ${Math.round(size * 0.42)}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('声', size / 2, size / 2);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>
